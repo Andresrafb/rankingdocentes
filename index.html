@@ -293,6 +293,12 @@ function metrics(arr,name){
 }
 function computeDocs(){
   const map={};base().forEach(r=>r.docentes.forEach(dn=>{(map[dn]=map[dn]||[]).push(r);}));
+  // Si se filtró por un docente, mostrar SOLO ese (no sus co-docentes) y sin aplicar mínimo
+  if(els.fDocente.value){
+    const name=els.fDocente.value;
+    if(!map[name])return[];
+    return [{...metrics(map[name],name),arr:map[name]}];
+  }
   const minN=parseInt(els.fMin.value,10);
   return Object.entries(map).map(([name,arr])=>({...metrics(arr,name),arr})).filter(r=>r.n>=minN);
 }
